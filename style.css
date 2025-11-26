@@ -75,7 +75,7 @@ header{
     color: #3ba4d5;
 }
 
-.n3{
+.logoutBtn{
     color: #3ba4d5;
     background-color: white;
     border-radius:8px;
@@ -83,7 +83,7 @@ header{
     transition: all 0.5s ease;
 }
 
-.n3:hover{
+.logoutBtn:hover{
     color: #ad1c1c;
     border-color: #ad1c1c;
 }
@@ -135,18 +135,18 @@ header{
 }
 
 
-.post-actions{
+.postActions{
     display:flex;
     justify-content:space-between;
     margin-top:10px;
 }
 
-.like-btn{
+.likeBtn{
     cursor:pointer;
     color:#ff4b4b;
 }
 
-.delete-btn{
+.deleteBtn{
     cursor:pointer;
     color:#af2d2d;
     font-weight: bold;

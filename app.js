@@ -1,19 +1,25 @@
-const loginBox = document.getElementById("loginBox");
-const signupBox = document.getElementById("signupBox");
-const main = document.getElementById("main");
-const postsDiv = document.getElementById("posts");
-const homeSection = document.getElementById("homeSection");
-const dashboardSection = document.getElementById("dashboardSection");
+var loginBox = document.getElementById("loginBox");
+var signupBox = document.getElementById("signupBox");
+var main = document.getElementById("main");
+var postsDiv = document.getElementById("posts");
+var homeSection = document.getElementById("homeSection");
+var dashboardSection = document.getElementById("dashboardSection");
+var usernameInp1 = document.getElementById("usernameInp1");
+var passwordInp1 = document.getElementById("passwordInp1");
+var usernameInp2 = document.getElementById("usernameInp2");
+var passwordInp2 = document.getElementById("passwordInp2");
+var createPostBox = document.getElementById("createPostBox");
+
 
 window.onload = () => {
 
     homeSection.style.display = "block";
     dashboardSection.style.display = "none";
 
-    if (localStorage.getItem("loggedInUser")) {
+    if(localStorage.getItem("loggedInUser")){
         main.style.display = "block";
         renderPosts();
-    } else {
+    }else{
         loginBox.style.display = "flex";
     }
 };
@@ -21,12 +27,12 @@ window.onload = () => {
 function handleSignup(e){
     e.preventDefault();
 
-    const username = usernameInp2.value;
-    const password = passwordInp2.value;
+    var username = usernameInp2.value;
+    var password = passwordInp2.value;
 
-    let users = JSON.parse(localStorage.getItem("users") || "{}");
+    var users = JSON.parse(localStorage.getItem("users") || "{}");
 
-    if (users[username]) {
+    if(users[username]){
         alert("Username already exists");
         return;
     }
@@ -40,12 +46,12 @@ function handleSignup(e){
 function handleLogin(e){
     e.preventDefault();
 
-    const username = usernameInp1.value;
-    const password = passwordInp1.value;
+    var username = usernameInp1.value;
+    var password = passwordInp1.value;
 
-    let users = JSON.parse(localStorage.getItem("users") || "{}");
+    var users = JSON.parse(localStorage.getItem("users") || "{}");
 
-    if (!users[username] || users[username] !== password) {
+    if(!users[username] || users[username] !== password){
         alert("Invalid username or password");
         return;
     }
@@ -90,12 +96,12 @@ function showDashboard(){
 function createPost(e){
     e.preventDefault();
 
-    const title = document.getElementById("title").value;
-    const file = document.getElementById("file").files[0];
+    var title = document.getElementById("title").value;
+    var file = document.getElementById("file").files[0];
 
-    let reader = new FileReader();
+    var reader = new FileReader();
     reader.onload = function(event){
-        let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+        var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
         posts.push({
             id: Date.now(),
@@ -118,12 +124,12 @@ function createPost(e){
 function toggleLike(postId){
     postId = Number(postId); 
 
-    let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
     posts = posts.map(p => ({ ...p, id: Number(p.id) })); 
 
-    let post = posts.find(p => p.id === postId);
-    if (!post) return; 
+    var post = posts.find(p => p.id === postId);
+    if(!post) return; 
 
     post.likes++;
     localStorage.setItem("posts", JSON.stringify(posts));
@@ -132,7 +138,7 @@ function toggleLike(postId){
 }
 
 function deletePost(id){
-    let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    var posts = JSON.parse(localStorage.getItem("posts") || "[]");
     posts = posts.filter(p => p.id !== id);
     localStorage.setItem("posts", JSON.stringify(posts));
 
@@ -141,34 +147,34 @@ function deletePost(id){
 }
 
 function renderPosts(){
-    let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
-    posts = posts.map(p => ({ ...p, id: Number(p.id) })); // FIXED
+    posts = posts.map(p => ({ ...p, id: Number(p.id) }));
 
-    const user = localStorage.getItem("loggedInUser");
+    var user = localStorage.getItem("loggedInUser");
 
-    const search = document.getElementById("searchInput").value.toLowerCase();
-    const sortType = document.getElementById("sortSelect").value;
+    var search = document.getElementById("searchInput").value.toLowerCase();
+    var sortType = document.getElementById("sortSelect").value;
 
     posts = posts.filter(p => p.title.toLowerCase().includes(search));
 
-    if (sortType === "new") posts.sort((a,b)=>b.time - a.time);
-    if (sortType === "old") posts.sort((a,b)=>a.time - b.time);
-    if (sortType === "liked") posts.sort((a,b)=>b.likes - a.likes);
-    if (sortType === "mine") posts = posts.filter(p => p.username === user);
+    if(sortType === "new") posts.sort((a,b)=>b.time - a.time);
+    if(sortType === "old") posts.sort((a,b)=>a.time - b.time);
+    if(sortType === "liked") posts.sort((a,b)=>b.likes - a.likes);
+    if(sortType === "mine") posts = posts.filter(p => p.username === user);
 
     postsDiv.innerHTML = "";
 
     posts.forEach(p => {
-        let div = document.createElement("div");
+        var div = document.createElement("div");
         div.className = "post";
         div.innerHTML = `
             <h3>${p.title}</h3>
             <p><b>@${p.username}</b></p>
             <img src="${p.image}">
-            <div class="post-actions">
-                <span class="like-btn" onclick="toggleLike(${p.id})">❤️ ${p.likes}</span>
-                ${p.username === user ? `<span class="delete-btn" onclick="deletePost(${p.id})">🗑 Delete</span>` : ""}
+            <div class="postActions">
+                <span class="likeBtn" onclick="toggleLike(${p.id})">❤️ ${p.likes}</span>
+                ${p.username === user ? `<span class="deleteBtn" onclick="deletePost(${p.id})">🗑 Delete</span>` : ""}
             </div>
         `;
         postsDiv.appendChild(div);
@@ -176,24 +182,26 @@ function renderPosts(){
 }
 
 function renderMyPosts(){
-    const user = localStorage.getItem("loggedInUser");
-    let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    var user = localStorage.getItem("loggedInUser");
+    var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
     posts = posts.filter(p => p.username === user);
 
-    const box = document.getElementById("myPosts");
+    var box = document.getElementById("myPosts");
     box.innerHTML = "";
 
     posts.forEach(p => {
-        let div = document.createElement("div");
+        var div = document.createElement("div");
         div.className = "post";
         div.innerHTML = `
             <h3>${p.title}</h3>
             <img src="${p.image}">
-            <div class="post-actions">
-                <span class="delete-btn" onclick="deletePost(${p.id})">🗑 Delete</span>
+            <div class="postActions">
+                <span class="deleteBtn" onclick="deletePost(${p.id})">🗑 Delete</span>
             </div>
         `;
         box.appendChild(div);
     });
 }
+
+
