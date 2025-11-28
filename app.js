@@ -126,8 +126,6 @@ function toggleLike(postId){
 
     var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
-    posts = posts.map(p => ({ ...p, id: Number(p.id) })); 
-
     var post = posts.find(p => p.id === postId);
     if(!post) return; 
 
@@ -149,8 +147,6 @@ function deletePost(id){
 function renderPosts(){
     var posts = JSON.parse(localStorage.getItem("posts") || "[]");
 
-    posts = posts.map(p => ({ ...p, id: Number(p.id) }));
-
     var user = localStorage.getItem("loggedInUser");
 
     var search = document.getElementById("searchInput").value.toLowerCase();
@@ -162,7 +158,7 @@ function renderPosts(){
     if(sortType === "old") posts.sort((a,b)=>a.time - b.time);
     if(sortType === "liked") posts.sort((a,b)=>b.likes - a.likes);
     if(sortType === "mine") posts = posts.filter(p => p.username === user);
-
+    
     postsDiv.innerHTML = "";
 
     posts.forEach(p => {
